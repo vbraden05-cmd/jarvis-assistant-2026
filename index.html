@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03080d">
+  <title>J.A.R.V.I.S — Personal AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">J</span><div><b>J.A.R.V.I.S</b><small>PERSONAL AI SYSTEM</small></div></div>
+    <div class="status"><i id="statusDot"></i><span id="statusText">CHECKING SYSTEM</span></div>
+    <button class="icon-btn" id="settingsBtn" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <main class="layout">
+    <section class="hero">
+      <div class="eyebrow">PERSONAL ASSISTANT <span>•</span> INTERACTIVE CORE</div>
+      <div class="core-wrap">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="core"><div class="core-inner"><span>J</span></div></div>
+        <div class="crosshair x1"></div><div class="crosshair x2"></div>
+      </div>
+      <h1>Good day.</h1>
+      <p class="sub">I’m JARVIS. Your independent AI workspace is ready.</p>
+      <div class="telemetry">
+        <div><small>CORE</small><b id="coreState">STANDBY</b></div>
+        <div><small>VOICE</small><b id="voiceState">AVAILABLE</b></div>
+        <div><small>AI LINK</small><b id="aiState">CHECKING</b></div>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-head"><div><span class="live-dot"></span><b>JARVIS CHAT</b><small>PRIVATE SESSION ON THIS DEVICE</small></div><button id="clearBtn" class="text-btn">CLEAR CHAT</button></div>
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="message assistant"><div class="speaker">J.A.R.V.I.S</div><div class="bubble">Good day. I am JARVIS. What would you like me to help you with?</div></div>
+      </div>
+      <div class="composer">
+        <button id="micBtn" class="tool-btn" title="Voice input" aria-label="Voice input">🎙</button>
+        <textarea id="messageInput" rows="1" placeholder="Message JARVIS..." aria-label="Message JARVIS"></textarea>
+        <button id="sendBtn" class="send-btn" aria-label="Send message">➤</button>
+      </div>
+      <div class="footnote"><span>ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span><span id="connectionLabel">LOCAL INTERFACE</span></div>
+    </section>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-head"><b>SYSTEM SETTINGS</b><button class="icon-btn" aria-label="Close">✕</button></div>
+      <p>Your API key belongs on the server, never in this page or in chat.</p>
+      <label class="toggle-row"><span><b>Speak responses</b><small>Read JARVIS replies aloud when supported</small></span><input id="speakToggle" type="checkbox" checked></label>
+      <label class="toggle-row"><span><b>Save chat on this device</b><small>Conversation history stays in this browser</small></span><input id="saveToggle" type="checkbox" checked></label>
+      <button class="save-btn">DONE</button>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
